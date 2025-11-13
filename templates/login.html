@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - Coffee Corner</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<section class="hero" id="hero">
+    <div class="login-container">
+        <h2>Login</h2>
+        
+        <!-- Display flash messages -->
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <ul>
+              {% for message in messages %}
+                <li style="color: #f4a300; font-weight:bold;">{{ message }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        {% endwith %}
+
+        <!-- Login form -->
+        <form method="POST" class="login-form">
+            <input type="text" name="username" placeholder="Username" required><br><br>
+            <input type="password" name="password" placeholder="Password" required><br><br>
+            <button type="submit" class="log-btn">Login</button>
+        </form>
+
+        <p>Don't have an account? <a href="{{ url_for('signup') }}">Sign Up</a></p>
+        <p><a href="{{ url_for('index') }}">Back to Home</a></p>
+    </div>
+</section>
+
+<footer>
+    <a href="#hero" class="hash-link">Back to the Top ^</a>
+    <div class="SocMeds">
+        <a href="https://www.facebook.com/malik.rosalada" target="_blank"><img src="{{ url_for('static', filename='facebook.svg') }}" alt="facebook"></a>
+        <a href="https://www.instagram.com/void2005r/" target="_blank"><img src="{{ url_for('static', filename='instagram.svg') }}" alt="instagram"></a>
+        <a href="#" target="_blank"><img src="{{ url_for('static', filename='tiktok.svg') }}" alt="tiktok"></a>
+    </div>
+    <p>&copy; 2025 The Coffee Corner. All Rights Reserved.</p>
+</footer>
+</body>
+</html>

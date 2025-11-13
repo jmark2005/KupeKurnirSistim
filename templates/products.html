@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Drinks - The Coffee Corner</title>
+	<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+	<header>
+		<div class="Logo" id="Logo">
+			<h1>The 
+				<img src="{{ url_for('static', filename='CoffeeLogo.png') }}" class="CoffLogo"> 
+				<span class="span1">Corner</span>
+			</h1>
+		</div>
+		<nav>
+			<ul>
+				<li><a href="{{ url_for('index') }}">HOME</a></li>
+				<li><a href="{{ url_for('about') }}">ABOUT US</a></li>
+				<li><a href="{{ url_for('contact') }}">CONTACT</a></li>
+				<div class="view-cart-container">
+					<button class="view-cart-btn">
+						<a href="{{ url_for('cart') }}">View Cart</a>
+					</button>
+				</div>
+			</ul>
+		</nav>
+	</header>
+
+	<section class="hero2">
+		<div class="text-hero2">
+			<a href="{{ url_for('products') }}"><button class="menu-btn">DRINKS</button></a>
+			<a href="{{ url_for('foods') }}"><button class="menu-btn">FOODS</button></a>
+		</div>
+
+		<section class="drinks-section">
+			<div class="product-grid">
+
+				<div class="Prod">
+						<form action="{{ url_for('add_to_cart') }}" method="POST">
+							<img src="{{ url_for('static', filename='IcedCoffee.jpg') }}" alt="Drink 1">
+							<p>Tropical Coconut Iced Latte</p>
+							<p>₱49</p>
+
+							<!-- Hidden inputs to send data -->
+							<input type="hidden" name="product_name" value="Tropical Coconut Iced Latte">
+							<input type="hidden" name="price" value="49">
+
+							<input type="number" name="quantity" class="quantity" min="1" max="10" value="1">
+							<br>
+							<button type="submit" class="purchase">Add to Cart</button>
+						</form>
+					</div>
+
+
+				<div class="Prod">
+    <form action="{{ url_for('add_to_cart') }}" method="POST">
+        <img src="{{ url_for('static', filename='CreamyIcedCoffee.jpg') }}" alt="Drink 2">
+        <p>Chocolate Swirl Iced Coffee</p>
+        <p>₱49</p>
+
+        <input type="hidden" name="product_name" value="Chocolate Swirl Iced Coffee">
+        <input type="hidden" name="price" value="49">
+
+        <input type="number" name="quantity" class="quantity" min="1" max="10" value="1">
+        <br>
+        <button type="submit" class="purchase">Add to Cart</button>
+    </form>
+</div>
+
+<div class="Prod">
+    <form action="{{ url_for('add_to_cart') }}" method="POST">
+        <img src="{{ url_for('static', filename='ToestedIcedCoffee.jpg') }}" alt="Drink 3">
+        <p>Granola Crunch Iced Coffee</p>
+        <p>₱49</p>
+
+        <input type="hidden" name="product_name" value="Granola Crunch Iced Coffee">
+        <input type="hidden" name="price" value="49">
+
+        <input type="number" name="quantity" class="quantity" min="1" max="10" value="1">
+        <br>
+        <button type="submit" class="purchase">Add to Cart</button>
+    </form>
+</div>
+
+<div class="Prod">
+    <form action="{{ url_for('add_to_cart') }}" method="POST">
+        <img src="{{ url_for('static', filename='ColdBrew.jpg') }}" alt="Drink 4">
+        <p>Cold Brew Iced Coffee</p>
+        <p>₱49</p>
+
+        <input type="hidden" name="product_name" value="Cold Brew Iced Coffee">
+        <input type="hidden" name="price" value="49">
+
+        <input type="number" name="quantity" class="quantity" min="1" max="10" value="1">
+        <br>
+        <button type="submit" class="purchase">Add to Cart</button>
+    </form>
+</div>
+
+<div class="Prod">
+    <form action="{{ url_for('add_to_cart') }}" method="POST">
+        <img src="{{ url_for('static', filename='CoffeeClassic.jpg') }}" alt="Drink 5">
+        <p>Pure Black Coffee</p>
+        <p>₱39</p>
+
+        <input type="hidden" name="product_name" value="Pure Black Coffee">
+        <input type="hidden" name="price" value="39">
+
+        <input type="number" name="quantity" class="quantity" min="1" max="10" value="1">
+        <br>
+        <button type="submit" class="purchase">Add to Cart</button>
+    </form>
+</div>
+
+<div class="Prod">
+    <form action="{{ url_for('add_to_cart') }}" method="POST">
+        <img src="{{ url_for('static', filename='Espresso.jpg') }}" alt="Drink 6">
+        <p>Classic Espresso Coffee</p>
+        <p>₱39</p>
+
+        <input type="hidden" name="product_name" value="Classic Espresso Coffee">
+        <input type="hidden" name="price" value="39">
+
+        <input type="number" name="quantity" class="quantity" min="1" max="10" value="1">
+        <br>
+        <button type="submit" class="purchase">Add to Cart</button>
+    </form>
+</div>
+
+<div class="Prod">
+    <form action="{{ url_for('add_to_cart') }}" method="POST">
+        <img src="{{ url_for('static', filename='LatteCappuccino.jpg') }}" alt="Drink 7">
+        <p>Latte Art Cappuccino Coffee</p>
+        <p>₱39</p>
+
+        <input type="hidden" name="product_name" value="Latte Art Cappuccino Coffee">
+        <input type="hidden" name="price" value="39">
+
+        <input type="number" name="quantity" class="quantity" min="1" max="10" value="1">
+        <br>
+        <button type="submit" class="purchase">Add to Cart</button>
+    </form>
+</div>
+
+<div class="Prod">
+    <form action="{{ url_for('add_to_cart') }}" method="POST">
+        <img src="{{ url_for('static', filename='MatchaGreenCoffee.jpg') }}" alt="Drink 8">
+        <p>Matcha Green Coffee</p>
+        <p>₱39</p>
+
+        <input type="hidden" name="product_name" value="Matcha Green Coffee">
+        <input type="hidden" name="price" value="39">
+
+        <input type="number" name="quantity" class="quantity" min="1" max="10" value="1">
+        <br>
+        <button type="submit" class="purchase">Add to Cart</button>
+    </form>
+</div>
+
+
+			</div>
+		</section>
+	</section>
+</body>
+</html>

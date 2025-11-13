@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Contact</title>
+	<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+	<header>
+		<div class="Logo" id="Logo">
+		<h1>The <img src="CoffeeLogo.png" class="CoffLogo"> <span class="span1">Corner</span></h1>
+		</div>
+		<nav>
+			<ul>
+    <li><a href="{{ url_for('index') }}">HOME</a></li>
+    <li><a href="{{ url_for('about') }}">ABOUT US</a></li>
+    <li><a href="{{ url_for('contact') }}">CONTACT</a></li>
+    {% if 'username' in session %}
+        <li><a href="{{ url_for('logout') }}" class="nav-btn">Logout</a></li>
+    {% else %}
+        <li><a href="{{ url_for('login') }}" class="nav-btn">Login</a></li>
+    {% endif %}
+</ul>
+		</nav>
+	</header>
+</section>
+
+<section class="hero" id="hero">
+	<div class="cont-box">
+		<div class="contact-section">
+    <h1>Contact Us</h1>
+
+    <div class="contact-info">
+      <h3>PARTNERSHIPS, SPONSORSHIPS AND GENERAL INQUIRIES</h3>
+      <p>(Mondays to Fridays)</p>
+      <p><a href="LandingPage.html">thecoffeecorrner.com</a></p>
+      <p>Customer Care: +63 917 707 3107</p>
+      <p>(01) 6969 6969  loc. Dapit Amoa!</p>
+
+      <h3>WHOLESALE AND CORPORATE REQUIREMENTS</h3>
+      <p><a href="#">thecoffeecorner@gmail.com</a></p>
+      <p>(02) 9696 9696 loc. Dapit Ila Uyus Bebe</p>
+    </div>
+
+    <p class="form-intro"><strong>Or send us a message down below:</strong></p>
+
+    <form class="contact-form">
+      <div class="form-row">
+        <input type="text" name="name" placeholder="Name" required>
+      </div>
+      <input type="text" name="email" placeholder="Email address" required>
+      <textarea name="message" rows="5" placeholder="Message" required></textarea>
+      <button type="submit">SEND</button>
+    </form>
+  </div>
+	</section>
+</div>
+
+
+<footer>
+		<a href="#Logo" class="hash-link">Back to the Top ^</a>
+  <div class="SocMeds">
+    <a href="https://www.facebook.com/malik.rosalada" target="_blank"><img src="{{ url_for('static', filename='facebook.svg') }}" alt="facebook"></a>
+    <a href="https://www.instagram.com/void2005r/" target="_blank"><img src="{{ url_for('static', filename='instagram.svg') }}" alt="instagram"></a>
+    <a href="#" target="_blank"><img src="{{ url_for('static', filename='tiktok.svg') }}" alt="tiktok"></a>
+  </div>
+  <p>&copy; 2025 The Coffee Corner. All Rights Reserved.</p>
+</body>
+</html>
