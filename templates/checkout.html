@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout - The Coffee Corner</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <!-- Header Section -->
+  <header>
+    <div class="Logo" id="Logo">
+      <h1>The <img src="{{ url_for('static', filename='CoffeeLogo.png') }}" class="CoffLogo"> <span class="span1">Corner</span></h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="{{ url_for('index') }}">HOME</a></li>
+        <li><a href="{{ url_for('about') }}">ABOUT US</a></li>
+        <li><a href="{{ url_for('contact') }}">CONTACT</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Checkout Form Section -->
+  <section class="hero3">
+    <div class="checkout-container">
+      <h1>Checkout</h1>
+      <!-- Checkout Form -->
+      <form method="POST" action="{{ url_for('checkout') }}">
+        <!-- Shipping Address -->
+        <label for="address">Shipping Address</label>
+        <input type="text" id="address" name="address" placeholder="Enter your shipping address" required>
+
+        <!-- Contact Information -->
+        <label for="contact">Contact Info (Phone)</label>
+        <input type="text" id="contact" name="contact" placeholder="Enter your contact number" required>
+
+        <!-- Payment Method Dropdown -->
+        <label for="payment-method">Payment Method</label>
+        <select name="payment_method" id="payment-method" required>
+          <option value="cash">Cash</option>
+          <option value="gcash">GCash</option>
+          <option value="card">Card</option>
+        </select>
+
+        <!-- Card Details Section (Only Visible When Payment Method is "Card") -->
+        <div class="card-details" id="card-details" style="display: none; margin-top: 20px;">
+          <label for="card-number">Card Number</label>
+          <input type="text" id="card-number" name="card_number" placeholder="1234 5678 9012 3456" required>
+
+          <label for="expiry-date">Expiry Date</label>
+          <input type="text" id="expiry-date" name="expiry_date" placeholder="MM/YY" required>
+
+          <label for="cvv">CVV</label>
+          <input type="text" id="cvv" name="cvv" placeholder="123" required>
+        </div>
+
+        <!-- GCash QR Code Section (Only Visible When Payment Method is "GCash") -->
+        <div id="gcash-qr" style="display: none; margin-top: 20px; text-align: center;">
+          <p>Scan this QR code to pay with GCash:</p>
+          <img src="{{ url_for('static', filename='MyQRCode.jpeg') }}" alt="GCash QR Code" style="width:200px; height:200px;">
+        </div>
+
+        <!-- Submit Button -->
+        <a href="{{ url_for('index') }}">Place Order</a>
+      </form>
+    </div>
+  </section>
+
+  <!-- JavaScript to Toggle Card Details and GCash QR -->
+  <script>
+    const paymentMethod = document.getElementById('payment-method');
+    const cardDetails = document.getElementById('card-details');
+    const gcashQR = document.getElementById('gcash-qr');
+
+    paymentMethod.addEventListener('change', function() {
+      if (this.value === 'card') {
+        cardDetails.style.display = 'block';
+        gcashQR.style.display = 'none';
+      } else if (this.value === 'gcash') {
+        cardDetails.style.display = 'none';
+        gcashQR.style.display = 'block';
+      } else {
+        cardDetails.style.display = 'none';
+        gcashQR.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>

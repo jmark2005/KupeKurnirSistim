@@ -121,6 +121,7 @@ def add_to_cart():
     flash(f"{product_name} added to cart!")
     return redirect(url_for('products'))
 
+
 @app.route('/remove_from_cart/<int:index>', methods=['POST', 'GET'])
 def remove_from_cart(index):
     if 'cart' in session and len(session['cart']) > index:
@@ -129,6 +130,40 @@ def remove_from_cart(index):
         session['cart'] = cart
         flash("Item removed from cart.")
     return redirect(url_for('cart'))
+
+# ---------------- CHECKOUT ----------------
+@app.route('/checkout', methods=['GET', 'POST'])
+def checkout():
+    if request.method == 'POST':
+        # Retrieve the data from the checkout form
+        address = request.form['address']
+        contact = request.form['contact']
+        payment_method = request.form['payment_method']
+
+        # If payment is by card, collect card details
+        if payment_method == 'card':
+            card_number = request.form['card_number']
+            expiry_date = request.form['expiry_date']
+            cvv = request.form['cvv']
+            # Here you would process the payment using a payment gateway
+            # For simplicity, we're skipping actual payment processing
+
+        # Simulate saving the order and clearing the cart
+        if 'cart' in session and session['cart']:
+            cart_items = session['cart']
+            # You can save the order details to the database here if needed
+
+            # Clear the cart after checkout
+            session.pop('cart', None)
+            flash('Order placed successfully! Thank you for your purchase.')
+
+            # Redirect to a confirmation or home page
+            return redirect(url_for('index'))
+        else:
+            flash('Your cart is empty!')
+
+    # Render the checkout page
+    return render_template('checkout.html')
 
 
 if __name__ == '__main__':

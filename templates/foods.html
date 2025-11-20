@@ -1,105 +1,161 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Foods - Coffee Corner</title>
-	<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Foods - Coffee Corner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-	<header>
-		<div class="Logo" id="Logo">
-			<h1>The <img src="{{ url_for('static', filename='CoffeeLogo.png') }}" class="CoffLogo"> <span class="span1">Corner</span></h1>
-		</div>
-		<nav>
-			<ul>
-				<li><a href="{{ url_for('index') }}">HOME</a></li>
-				<li><a href="{{ url_for('about') }}">ABOUT US</a></li>
-				<li><a href="{{ url_for('contact') }}">CONTACT</a></li>
-				<div class="view-cart-container">
-					<button class="view-cart-btn">
-						<a href="{{ url_for('cart') }}">View Cart</a>
-					</button>
-				</div>
-			</ul>
-		</nav>
-	</header>
+    <header>
+        <div class="Logo" id="Logo">
+            <h1>The <img src="{{ url_for('static', filename='CoffeeLogo.png') }}" class="CoffLogo"> <span class="span1">Corner</span></h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('index') }}">HOME</a></li>
+                <li><a href="{{ url_for('about') }}">ABOUT US</a></li>
+                <li><a href="{{ url_for('contact') }}">CONTACT</a></li>
+                <div class="view-cart-container">
+                    <button class="view-cart-btn">
+                        <a href="{{ url_for('cart') }}">View Cart</a>
+                    </button>
+                </div>
+            </ul>
+        </nav>
+    </header>
 
-	<section class="hero2">
-		<div class="text-hero2">
-			<a href="{{ url_for('products') }}"><button class="menu-btn">DRINKS</button></a>
-			<a href="{{ url_for('foods') }}"><button class="menu-btn">FOODS</button></a>
-		</div>
+    <section class="hero2">
+        <div class="text-hero2">
+            <a href="{{ url_for('products') }}"><button class="menu-btn">DRINKS</button></a>
+            <a href="{{ url_for('foods') }}"><button class="menu-btn">FOODS</button></a>
+        </div>
 
-		<section class="foods-section">
-			<div class="product-grid">
+        <section class="foods-section">
+            <div class="product-grid">
 
-				<div class="Prod">
-					<img src="{{ url_for('static', filename='Croissants.jfif') }}" alt="Food 1">
-					<p>Chocolate Croissant Delight</p>
-					<p>₱79</p>
-					<button class="purchase">Add to Cart</button><br>
-					<input type="number" class="quantity" min="1" max="10" value="1">
-				</div>
+                <!-- Chocolate Croissant -->
+                <div class="Prod">
+                    <form action="{{ url_for('add_to_cart') }}" method="POST">
+                        <img src="{{ url_for('static', filename='Croissants.jfif') }}" alt="Food 1">
+                        <p>Chocolate Croissant Delight</p>
+                        <p>₱79</p>
 
-				<div class="Prod">
-					<img src="{{ url_for('static', filename='ItalianPasta.jfif') }}" alt="Food 2">
-					<p>Spaghetti Italian Pasta</p>
-					<p>₱120</p>
-					<button class="purchase">Add to Cart</button><br>
-					<input type="number" class="quantity" min="1" max="10" value="1">
-				</div>
+                        <input type="hidden" name="product_name" value="Chocolate Croissant Delight">
+                        <input type="hidden" name="price" value="79">
+                        <input type="number" name="quantity" class="quantity" min="1" max="10" value="1">
+                        <br>
+                        <button type="submit" class="purchase">Add to Cart</button>
+                    </form>
+                </div>
 
-				<div class="Prod">
-					<img src="{{ url_for('static', filename='Spaghetti-Bolognese.jfif') }}" alt="Food 3">
-					<p>Spaghetti Bolognese Pasta</p>
-					<p>₱130</p>
-					<button class="purchase">Add to Cart</button><br>
-					<input type="number" class="quantity" min="1" max="10" value="1">
-				</div>
+                <!-- Spaghetti Italian Pasta -->
+                <div class="Prod">
+                    <form action="{{ url_for('add_to_cart') }}" method="POST">
+                        <img src="{{ url_for('static', filename='ItalianPasta.jfif') }}" alt="Food 2">
+                        <p>Spaghetti Italian Pasta</p>
+                        <p>₱120</p>
 
-				<div class="Prod">
-					<img src="{{ url_for('static', filename='Sizzling-Pizza.jfif') }}" alt="Food 4">
-					<p>Pepperoni & Tomato Pizza</p>
-					<p>₱150</p>
-					<button class="purchase">Add to Cart</button><br>
-					<input type="number" class="quantity" min="1" max="10" value="1">
-				</div>
+                        <input type="hidden" name="product_name" value="Spaghetti Italian Pasta">
+                        <input type="hidden" name="price" value="120">
+                        <input type="number" name="quantity" class="quantity" min="1" max="10" value="1">
+                        <br>
+                        <button type="submit" class="purchase">Add to Cart</button>
+                    </form>
+                </div>
 
-				<div class="Prod">
-					<img src="{{ url_for('static', filename='Macaroni.jfif') }}" alt="Food 5">
-					<p>Italian Macaroni</p>
-					<p>₱110</p>
-					<button class="purchase">Add to Cart</button><br>
-					<input type="number" class="quantity" min="1" max="10" value="1">
-				</div>
+                <!-- Spaghetti Bolognese Pasta -->
+                <div class="Prod">
+                    <form action="{{ url_for('add_to_cart') }}" method="POST">
+                        <img src="{{ url_for('static', filename='Spaghetti-Bolognese.jfif') }}" alt="Food 3">
+                        <p>Spaghetti Bolognese Pasta</p>
+                        <p>₱130</p>
 
-				<div class="Prod">
-					<img src="{{ url_for('static', filename='Mini-Strawberry-Cheesecakes.jfif') }}" alt="Food 6">
-					<p>Mini Strawberry Cheesecake</p>
-					<p>₱59</p>
-					<button class="purchase">Add to Cart</button><br>
-					<input type="number" class="quantity" min="1" max="10" value="1">
-				</div>
+                        <input type="hidden" name="product_name" value="Spaghetti Bolognese Pasta">
+                        <input type="hidden" name="price" value="130">
+                        <input type="number" name="quantity" class="quantity" min="1" max="10" value="1">
+                        <br>
+                        <button type="submit" class="purchase">Add to Cart</button>
+                    </form>
+                </div>
 
-				<div class="Prod">
-					<img src="{{ url_for('static', filename='ChocoCakes.jfif') }}" alt="Food 7">
-					<p>Chocolate Cheesecake</p>
-					<p>₱59</p>
-					<button class="purchase">Add to Cart</button><br>
-					<input type="number" class="quantity" min="1" max="10" value="1">
-				</div>
+                <!-- Pepperoni & Tomato Pizza -->
+                <div class="Prod">
+                    <form action="{{ url_for('add_to_cart') }}" method="POST">
+                        <img src="{{ url_for('static', filename='Sizzling-Pizza.jfif') }}" alt="Food 4">
+                        <p>Pepperoni & Tomato Pizza</p>
+                        <p>₱150</p>
 
-				<div class="Prod">
-					<img src="{{ url_for('static', filename='Crème-Brûlée-Cheesecakes.jfif') }}" alt="Food 8">
-					<p>Berry Crème Brûlées</p>
-					<p>₱59</p>
-					<button class="purchase">Add to Cart</button><br>
-					<input type="number" class="quantity" min="1" max="10" value="1">
-				</div>
+                        <input type="hidden" name="product_name" value="Pepperoni & Tomato Pizza">
+                        <input type="hidden" name="price" value="150">
+                        <input type="number" name="quantity" class="quantity" min="1" max="10" value="1">
+                        <br>
+                        <button type="submit" class="purchase">Add to Cart</button>
+                    </form>
+                </div>
 
-			</div>
-		</section>
-	</section>
+                <!-- Italian Macaroni -->
+                <div class="Prod">
+                    <form action="{{ url_for('add_to_cart') }}" method="POST">
+                        <img src="{{ url_for('static', filename='Macaroni.jfif') }}" alt="Food 5">
+                        <p>Italian Macaroni</p>
+                        <p>₱110</p>
+
+                        <input type="hidden" name="product_name" value="Italian Macaroni">
+                        <input type="hidden" name="price" value="110">
+                        <input type="number" name="quantity" class="quantity" min="1" max="10" value="1">
+                        <br>
+                        <button type="submit" class="purchase">Add to Cart</button>
+                    </form>
+                </div>
+
+                <!-- Mini Strawberry Cheesecake -->
+                <div class="Prod">
+                    <form action="{{ url_for('add_to_cart') }}" method="POST">
+                        <img src="{{ url_for('static', filename='Mini-Strawberry-Cheesecakes.jfif') }}" alt="Food 6">
+                        <p>Mini Strawberry Cheesecake</p>
+                        <p>₱59</p>
+
+                        <input type="hidden" name="product_name" value="Mini Strawberry Cheesecake">
+                        <input type="hidden" name="price" value="59">
+                        <input type="number" name="quantity" class="quantity" min="1" max="10" value="1">
+                        <br>
+                        <button type="submit" class="purchase">Add to Cart</button>
+                    </form>
+                </div>
+
+                <!-- Chocolate Cheesecake -->
+                <div class="Prod">
+                    <form action="{{ url_for('add_to_cart') }}" method="POST">
+                        <img src="{{ url_for('static', filename='ChocoCakes.jfif') }}" alt="Food 7">
+                        <p>Chocolate Cheesecake</p>
+                        <p>₱59</p>
+
+                        <input type="hidden" name="product_name" value="Chocolate Cheesecake">
+                        <input type="hidden" name="price" value="59">
+                        <input type="number" name="quantity" class="quantity" min="1" max="10" value="1">
+                        <br>
+                        <button type="submit" class="purchase">Add to Cart</button>
+                    </form>
+                </div>
+
+                <!-- Berry Crème Brûlées -->
+                <div class="Prod">
+                    <form action="{{ url_for('add_to_cart') }}" method="POST">
+                        <img src="{{ url_for('static', filename='Crème-Brûlée-Cheesecakes.jfif') }}" alt="Food 8">
+                        <p>Berry Crème Brûlées</p>
+                        <p>₱59</p>
+
+                        <input type="hidden" name="product_name" value="Berry Crème Brûlées">
+                        <input type="hidden" name="price" value="59">
+                        <input type="number" name="quantity" class="quantity" min="1" max="10" value="1">
+                        <br>
+                        <button type="submit" class="purchase">Add to Cart</button>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+    </section>
 </body>
 </html>

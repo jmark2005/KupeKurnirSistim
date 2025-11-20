@@ -791,4 +791,69 @@ span{
       color: #333;
     }
 
-    
+    /* Checkout Page */
+.checkout-container {
+  max-width: 800px;
+  margin: auto;
+  padding: 30px;
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.checkout-container h1 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.checkout-container label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.checkout-container input, .checkout-container select {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 1rem;
+}
+
+.checkout-container button {
+  width: 100%;
+  padding: 15px;
+  background-color: #333;
+  color: white;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.checkout-container button:hover {
+  background-color: #555;
+}
+
+/* Card Details Section */
+.card-details {
+  margin-top: 20px;
+  padding: 15px;
+  background-color: #f9f9f9;
+  border-radius: 5px;
+  border: 1px solid #ddd;
+}
+
+.card-details input {
+  width: 48%;
+  margin-right: 4%;
+  margin-bottom: 15px;
+}
+
+.card-details input:last-child {
+  margin-right: 0;
+}
